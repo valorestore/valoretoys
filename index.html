@@ -22,6 +22,7 @@ select,input[type=text],textarea{width:100%;margin-bottom:10px;padding:12px;bord
 .big{font-size:28px;color:var(--pink);text-align:center;margin:8px 0}.pay{display:none;text-align:center;margin-top:12px;border:2px dashed var(--pink);border-radius:18px;padding:12px}.pay strong{display:block;font-size:24px;direction:ltr}
 .items{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.items span{background:var(--card);border-radius:99px;padding:6px 14px}
 .float{position:fixed;bottom:0;left:0;right:0;padding:8px 16px calc(10px + env(safe-area-inset-bottom,0px))}.float a{max-width:508px;margin:auto;box-shadow:0 6px 20px #0004}
+</style>
  <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -35,11 +36,12 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '2035146083823916');
 fbq('track', 'PageView');
 </script>
+<!-- End Meta Pixel Code -->
+</head><body>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=2035146083823916&ev=PageView&noscript=1"
 /></noscript>
-<!-- End Meta Pixel Code -->
-</style></head><body>
+
 <div class="tick"><div id="tk"></div></div>
 <main>
 <h1>كل اللي البيبي محتاجه للعناية، في شنطة واحدة</h1>
@@ -127,6 +129,7 @@ form.onsubmit=async e=>{
  const data=await res.json();
  if(!res.ok||!data.ok||data.amount!==amount||!/^VT-[A-F0-9]{12}$/.test(data.id))throw Error();
  confirmed=data.id;form.hidden=true;
+ if(typeof fbq==='function')fbq('track','Purchase',{value:amount,currency:'EGP'},{eventID:data.id});
  $('transfer').hidden=o.method===methods[0];
  for(const b of document.querySelectorAll('[data-pay]'))b.style.display=b.dataset.pay===(o.method===methods[1]?'ip':'vf')?'block':'none';$('done').hidden=false;
  $('thanks').textContent='استلمنا طلبك رقم '+confirmed;
@@ -137,25 +140,5 @@ form.onsubmit=async e=>{
 };
 document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{if(!confirmed){form.elements.payment.value=methods[b.dataset.pay==='ip'?1:2];up()}const ip=b.dataset.pay=='ip';$('pl').textContent=ip?'حوّل على إنستا باي:':'حوّل على فودافون كاش:';$('pv').textContent=ip?INSTAPAY:VODAFONE;$('cp').textContent='انسخ';$('ipl').style.display=ip?'block':'none';$('pay').style.display='block'});
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('pv').textContent);$('cp').textContent='اتنسخ'}catch(e){$('cp').textContent='دوس مطوّل على الرقم وانسخه'}};
- <script>
-document.addEventListener('DOMContentLoaded', function () {
-  var sendBtn = document.getElementById('send');
-  if (!sendBtn) return;
-
-  sendBtn.addEventListener('click', function () {
-    var totEl = document.getElementById('tot');
-    var rawText = totEl ? totEl.textContent : '';
-    var cleaned = rawText.replace(/[^0-9.]/g, '');
-    var parsedVal = parseFloat(cleaned);
-    var orderValue = !isNaN(parsedVal) && parsedVal > 0 ? parsedVal : 499;
-
-    if (typeof fbq === 'function') {
-      fbq('track', 'Purchase', {
-        value: orderValue,
-        currency: 'EGP'
-      });
-    }
-  });
-});
 </script></body></html>
 
