@@ -137,5 +137,25 @@ form.onsubmit=async e=>{
 };
 document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{if(!confirmed){form.elements.payment.value=methods[b.dataset.pay==='ip'?1:2];up()}const ip=b.dataset.pay=='ip';$('pl').textContent=ip?'حوّل على إنستا باي:':'حوّل على فودافون كاش:';$('pv').textContent=ip?INSTAPAY:VODAFONE;$('cp').textContent='انسخ';$('ipl').style.display=ip?'block':'none';$('pay').style.display='block'});
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('pv').textContent);$('cp').textContent='اتنسخ'}catch(e){$('cp').textContent='دوس مطوّل على الرقم وانسخه'}};
+ <script>
+document.addEventListener('DOMContentLoaded', function () {
+  var sendBtn = document.getElementById('send');
+  if (!sendBtn) return;
+
+  sendBtn.addEventListener('click', function () {
+    var totEl = document.getElementById('tot');
+    var rawText = totEl ? totEl.textContent : '';
+    var cleaned = rawText.replace(/[^0-9.]/g, '');
+    var parsedVal = parseFloat(cleaned);
+    var orderValue = !isNaN(parsedVal) && parsedVal > 0 ? parsedVal : 499;
+
+    if (typeof fbq === 'function') {
+      fbq('track', 'Purchase', {
+        value: orderValue,
+        currency: 'EGP'
+      });
+    }
+  });
+});
 </script></body></html>
 
