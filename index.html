@@ -22,6 +22,23 @@ select,input[type=text],textarea{width:100%;margin-bottom:10px;padding:12px;bord
 .big{font-size:28px;color:var(--pink);text-align:center;margin:8px 0}.pay{display:none;text-align:center;margin-top:12px;border:2px dashed var(--pink);border-radius:18px;padding:12px}.pay strong{display:block;font-size:24px;direction:ltr}
 .items{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.items span{background:var(--card);border-radius:99px;padding:6px 14px}
 .float{position:fixed;bottom:0;left:0;right:0;padding:8px 16px calc(10px + env(safe-area-inset-bottom,0px))}.float a{max-width:508px;margin:auto;box-shadow:0 6px 20px #0004}
+ <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2035146083823916');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2035146083823916&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </style></head><body>
 <div class="tick"><div id="tk"></div></div>
 <main>
