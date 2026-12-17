@@ -28,7 +28,7 @@ select,input[type=text],textarea{width:100%;margin-bottom:10px;padding:12px;bord
 <h1>كل اللي البيبي محتاجه للعناية، في شنطة واحدة</h1>
 <p>طقم العناية المتكامل ١٣ قطعة، للبنات والأولاد، بأشكال تفرّح القلب.</p>
 <img src="m0.jpg" alt="أربع أشكال لشنطة طقم العناية">
-<div class="price"><b>٤٩٩ جنيه</b><div>للطقم كامل • ١٣ قطعة</div><div>الشحن للقاهرة والجيزة ٧٥ جنيه<br>ولباقي المحافظات ١٠٠ جنيه</div></div>
+<div class="price"><div style="font-weight:700">السعر بعد الخصم</div><b>٤٩٩ جنيه</b><div>بدلًا من <s style="margin:0">٦٥٠ جنيه</s></div><div>للطقم كامل • ١٣ قطعة</div><div>الشحن للقاهرة والجيزة ٧٥ جنيه<br>ولباقي المحافظات ١٠٠ جنيه</div></div>
 <a class="btn" href="#order">اطلب الطقم دلوقتي</a>
 <section><h2>أشكال ولقطات من الطقم</h2><div class="gal"><figure><img loading="lazy" src="m1.jpg" alt="شكل الأرنب"><figcaption>شكل الأرنب</figcaption></figure><figure><img loading="lazy" src="m2.jpg" alt="شكل البالونة"><figcaption>شكل البالونة</figcaption></figure><figure><img loading="lazy" src="m3.jpg" alt="شكل الأسد"><figcaption>شكل الأسد</figcaption></figure><figure><img loading="lazy" src="m4.jpg" alt="شكل ستيتش"><figcaption>شكل ستيتش</figcaption></figure></div></section>
 <section><h2>شوف الطقم على الطبيعة</h2><video src="m5.mp4" poster="m1.jpg" controls playsinline preload="none"></video></section>
@@ -60,7 +60,7 @@ select,input[type=text],textarea{width:100%;margin-bottom:10px;padding:12px;bord
 // ===== عدّل البيانات من هنا =====
 const WA="201107114494", INSTAPAY="valorestore.eg@instapay", VODAFONE="01107114494";
 const $=id=>document.getElementById(id), ar=n=>Number(n).toLocaleString('ar-EG');
-const s=`<span>طقم العناية بالبيبي ١٣ قطعة بـ٤٩٩ جنيه</span><span>🚚 الشحن ٧٥ جنيه للقاهرة والجيزة و١٠٠ جنيه لباقي المحافظات</span>`;$('tk').innerHTML=s.repeat(6);
+const s=`<span>طقم العناية بالبيبي ١٣ قطعة • ٤٩٩ جنيه بعد الخصم بدلًا من <s>٦٥٠ جنيه</s></span><span>🚚 الشحن ٧٥ جنيه للقاهرة والجيزة و١٠٠ جنيه لباقي المحافظات</span>`;$('tk').innerHTML=s.repeat(6);
 let x=0,t0;requestAnimationFrame(function run(t){const half=$('tk').scrollWidth/2;if(t0&&half){x=(x+(t-t0)*0.05)%half;$('tk').style.transform=`translateX(${-x}px)`}t0=t;requestAnimationFrame(run)});
 const regions='القاهرة|الجيزة|الإسكندرية|الإسماعيلية|الأقصر|البحر الأحمر|البحيرة|الدقهلية|السويس|الشرقية|الغربية|الفيوم|القليوبية|المنوفية|المنيا|الوادي الجديد|أسوان|أسيوط|بني سويف|بورسعيد|جنوب سيناء|دمياط|سوهاج|شمال سيناء|قنا|كفر الشيخ|مطروح'.split('|');
 const designs=['البالونة','الأسد','الأرنب','ستيتش'], methods=['عند الاستلام','إنستا باي','فودافون كاش'];
