@@ -28,7 +28,7 @@ select,input[type=text],textarea{width:100%;margin-bottom:10px;padding:12px;bord
 <h1>كل اللي البيبي محتاجه للعناية، في شنطة واحدة</h1>
 <p>طقم العناية المتكامل ١٣ قطعة، للبنات والأولاد، بأشكال تفرّح القلب.</p>
 <img src="m0.jpg" alt="أربع أشكال لشنطة طقم العناية">
-<div class="price"><b>٥٩٠ ج</b><s>٦٥٠ ج</s><div>شامل الشحن داخل القاهرة والجيزة<br>باقي المحافظات ٦٥٠ ج شامل الشحن</div></div>
+<div class="price"><b>٤٩٩ جنيه</b><div>للطقم كامل • ١٣ قطعة</div><div>الشحن للقاهرة والجيزة ٧٥ جنيه<br>ولباقي المحافظات ١٠٠ جنيه</div></div>
 <a class="btn" href="#order">اطلب الطقم دلوقتي</a>
 <section><h2>أشكال ولقطات من الطقم</h2><div class="gal"><figure><img loading="lazy" src="m1.jpg" alt="شكل الأرنب"><figcaption>شكل الأرنب</figcaption></figure><figure><img loading="lazy" src="m2.jpg" alt="شكل البالونة"><figcaption>شكل البالونة</figcaption></figure><figure><img loading="lazy" src="m3.jpg" alt="شكل الأسد"><figcaption>شكل الأسد</figcaption></figure><figure><img loading="lazy" src="m4.jpg" alt="شكل ستيتش"><figcaption>شكل ستيتش</figcaption></figure></div></section>
 <section><h2>شوف الطقم على الطبيعة</h2><video src="m5.mp4" poster="m1.jpg" controls playsinline preload="none"></video></section>
@@ -45,7 +45,7 @@ select,input[type=text],textarea{width:100%;margin-bottom:10px;padding:12px;bord
 <input type="text" id="p" autocomplete="tel" required maxlength="22" inputmode="tel" placeholder="رقم الموبايل" aria-label="رقم الموبايل">
 <textarea id="a" rows="2" required minlength="6" maxlength="300" autocomplete="street-address" placeholder="المدينة أو المنطقة، الشارع ورقم البيت" aria-label="العنوان بالتفصيل"></textarea>
 <b>طريقة الدفع</b><div class="opts" id="methods"></div>
-<div class="big" id="tot" aria-live="polite"></div>
+<div id="cost" style="text-align:center"></div><div class="big" id="tot" aria-live="polite"></div>
 <small>هنستخدم بياناتك لتأكيد الطلب وتوصيله.</small>
 <button id="send" class="btn wa">كمّل الطلب على واتساب</button>
 <p id="note" role="status"></p></form>
@@ -60,11 +60,12 @@ select,input[type=text],textarea{width:100%;margin-bottom:10px;padding:12px;bord
 // ===== عدّل البيانات من هنا =====
 const WA="201107114494", INSTAPAY="valorestore.eg@instapay", VODAFONE="01107114494";
 const $=id=>document.getElementById(id), ar=n=>Number(n).toLocaleString('ar-EG');
-const s=`<span>🚚 ٥٩٠ ج بدل ٦٥٠ ج شامل الشحن للقاهرة والجيزة</span>`;$('tk').innerHTML=s.repeat(6);
+const s=`<span>طقم العناية بالبيبي ١٣ قطعة بـ٤٩٩ جنيه</span><span>🚚 الشحن ٧٥ جنيه للقاهرة والجيزة و١٠٠ جنيه لباقي المحافظات</span>`;$('tk').innerHTML=s.repeat(6);
 let x=0,t0;requestAnimationFrame(function run(t){const half=$('tk').scrollWidth/2;if(t0&&half){x=(x+(t-t0)*0.05)%half;$('tk').style.transform=`translateX(${-x}px)`}t0=t;requestAnimationFrame(run)});
 const regions='القاهرة|الجيزة|الإسكندرية|الإسماعيلية|الأقصر|البحر الأحمر|البحيرة|الدقهلية|السويس|الشرقية|الغربية|الفيوم|القليوبية|المنوفية|المنيا|الوادي الجديد|أسوان|أسيوط|بني سويف|بورسعيد|جنوب سيناء|دمياط|سوهاج|شمال سيناء|قنا|كفر الشيخ|مطروح'.split('|');
 const designs=['البالونة','الأسد','الأرنب','ستيتش'], methods=['عند الاستلام','إنستا باي','فودافون كاش'];
-function total(zone,count){return (regions.indexOf(zone)<2?[590,1105]:[650,1180])[count-1]}
+function shipping(zone,count){return regions.indexOf(zone)<2?75:100}
+function total(zone,count){return 499*count+shipping(zone,count)}
 function phone(s){return s.replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[\s()-]/g,'').replace(/^(?:\+20|0020|20)1/,'01')}
 const endpoint='https://script.google.com/macros/s/AKfycbyI1_LjqvF9E6OcCDwftm1joXhFlc7UJwIK2S4xCpn6vsejA7BBTN_D6dQn-OOPruqv/exec';
 const form=$('checkout'),selected=k=>form.elements[k].value;
@@ -83,6 +84,7 @@ function details(){
 function up(){
  const o=details(),q=o.items.length;
  $('second').hidden=q===1;$('first').textContent=q===1?'اختار الشكل':'شكل الطقم الأول';
+ $('cost').textContent='سعر '+(q===1?'الطقم':'الطقمين')+' '+ar(q*499)+' جنيه'+(o.zone?' + الشحن '+ar(shipping(o.zone,q))+' جنيه':'');
  $('tot').textContent=o.zone?'الإجمالي '+ar(total(o.zone,q))+' جنيه شامل الشحن':'اختار المحافظة لمعرفة الإجمالي';
  $('send').textContent=endpoint?'سجّل الطلب':'كمّل الطلب على واتساب';
  shot.href=link('دي صورة التحويل للطلب '+confirmed+'\n'+o.name+' '+o.items.join(' + ')+(o.zone?'\nالمبلغ '+total(o.zone,q)+' جنيه':''));
@@ -97,7 +99,7 @@ form.onsubmit=async e=>{
  if(!/^01[0125]\d{8}$/.test(o.mobile))$('p').setCustomValidity('اكتب رقم موبايل مصري صحيح من ١١ رقم');
  if(o.address.length<6)$('a').setCustomValidity('اكتب عنوان التوصيل بالتفصيل');
  if(!form.reportValidity())return;
- const msg=['طلب طقم العناية ١٣ قطعة','الكمية '+o.items.length,o.items.join(' + '),o.zone,o.address,o.name,o.mobile,o.method,'الإجمالي '+amount+' جنيه شامل الشحن'].join('\n');
+ const msg=['طلب طقم العناية ١٣ قطعة','الكمية '+o.items.length,o.items.join(' + '),o.zone,o.address,o.name,o.mobile,o.method,'سعر المنتجات '+(499*o.items.length)+' جنيه','الشحن '+shipping(o.zone,o.items.length)+' جنيه','الإجمالي '+amount+' جنيه شامل الشحن'].join('\n');
  if(!endpoint){window.open(link(msg),'_blank','noopener');$('note').textContent='اضغط إرسال في واتساب عشان الطلب يوصلنا.';return}
  const current=JSON.stringify(o);
  if(last!==current){key=crypto.randomUUID?.()||'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=> (crypto.getRandomValues(new Uint8Array(1))[0]%16).toString(16));last=current}
@@ -111,7 +113,7 @@ form.onsubmit=async e=>{
  $('transfer').hidden=o.method===methods[0];
  for(const b of document.querySelectorAll('[data-pay]'))b.style.display=b.dataset.pay===(o.method===methods[1]?'ip':'vf')?'block':'none';$('done').hidden=false;
  $('thanks').textContent='استلمنا طلبك رقم '+confirmed;
- $('summary').textContent=o.items.join(' + ')+' • '+amount+' جنيه شامل الشحن • '+o.method+(o.method===methods[0]?' • هنتواصل معاك للتأكيد':' • ابعت صورة التحويل على واتساب');
+ $('summary').textContent=o.items.join(' + ')+' • الإجمالي '+amount+' جنيه شامل الشحن • '+o.method+(o.method===methods[0]?' • هنتواصل معاك للتأكيد':' • ابعت صورة التحويل على واتساب');
  $('follow').href=link('متابعة الطلب '+confirmed);up();
  $('done').scrollIntoView({block:'center'});
  }catch(err){fields.forEach(f=>f.disabled=false);$('note').textContent='مش قادرين نتأكد من تسجيل الطلب. جرّب تاني بنفس البيانات أو راجعنا على واتساب قبل التحويل.';const fallback=document.createElement('a');fallback.href=link('برجاء مراجعة التسجيل قبل تأكيد الطلب لتجنب التكرار\n'+msg);fallback.className='btn wa';fallback.textContent='راجع الطلب على واتساب';$('note').append(fallback)}
