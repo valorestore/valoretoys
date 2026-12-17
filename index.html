@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>طقم العناية بالبيبي ١٣ قطعة</title>
-<meta name="claude:search" content="صفحة بيع لطقم العناية بالبيبي ١٣ قطعة. يختار الزائر الشكل ومكان التوصيل ويطلب عبر واتساب ويدفع بإنستا باي أو فودافون كاش. Arabic baby care kit landing page with WhatsApp ordering.">
+<meta name="claude:search" content="صفحة بيع لطقم العناية بالبيبي ١٣ قطعة. يختار الزائر الشكل ومكان التوصيل ويسجل الطلب على الموقع ويدفع بإنستا باي أو فودافون كاش. Arabic baby care kit landing page with online ordering.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Tajawal:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#fff6f9;--card:#fff;--ink:#1d2b5c;--pink:#d92e72;--sky:#cfeaff;--sun:#ffd45c;color-scheme:light}
@@ -50,7 +50,7 @@ select,input[type=text],textarea{width:100%;margin-bottom:10px;padding:12px;bord
 <button id="send" class="btn wa">كمّل الطلب على واتساب</button>
 <p id="note" role="status"></p></form>
 <div id="done" hidden><h2 id="thanks"></h2><p id="summary"></p><a class="btn wa" id="follow" target="_blank" rel="noopener">تابع طلبك على واتساب</a></div></section>
-<section class="box"><h2>الدفع بالتحويل</h2><p>١. حوّل المبلغ.<br>٢. صوّر شاشة التحويل (سكرين شوت).<br>٣. ابعت الصورة على واتساب عشان نأكد الأوردر.</p>
+<section class="box" id="transfer" hidden><h2>الدفع بالتحويل</h2><p>١. حوّل المبلغ.<br>٢. صوّر شاشة التحويل (سكرين شوت).<br>٣. ابعت الصورة على واتساب عشان نأكد الأوردر.</p>
 <button class="btn ip" data-pay="ip">ادفع بإنستا باي</button><button class="btn vf" data-pay="vf">ادفع بفودافون كاش</button>
 <div class="pay" id="pay" aria-live="polite"><span id="pl"></span><strong id="pv"></strong><button class="btn" id="cp">انسخ</button><a class="btn ip" id="ipl" href="https://ipn.eg/S/valorestore.eg/instapay/8laF8I" target="_blank" rel="noopener">افتح إنستا باي وحوّل</a></div>
 <a class="btn wa" data-m="shot" target="_blank" rel="noopener">ابعت صورة التحويل على واتساب</a></section>
@@ -66,7 +66,7 @@ const regions='القاهرة|الجيزة|الإسكندرية|الإسماعي
 const designs=['البالونة','الأسد','الأرنب','ستيتش'], methods=['عند الاستلام','إنستا باي','فودافون كاش'];
 function total(zone,count){return (regions.indexOf(zone)<2?[590,1105]:[650,1180])[count-1]}
 function phone(s){return s.replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[\s()-]/g,'').replace(/^(?:\+20|0020|20)1/,'01')}
-const endpoint='';
+const endpoint='https://script.google.com/macros/s/AKfycbyI1_LjqvF9E6OcCDwftm1joXhFlc7UJwIK2S4xCpn6vsejA7BBTN_D6dQn-OOPruqv/exec';
 const form=$('checkout'),selected=k=>form.elements[k].value;
 function options(id,k,list){$(id).innerHTML=list.map((v,i)=>'<label><input type="radio" name="'+k+'" value="'+v+'" '+(i?'':'checked')+'> '+v+'</label>').join('')}
 options('d','shape',designs);options('d2','extra',designs);options('methods','payment',methods);
@@ -100,19 +100,21 @@ form.onsubmit=async e=>{
  const msg=['طلب طقم العناية ١٣ قطعة','الكمية '+o.items.length,o.items.join(' + '),o.zone,o.address,o.name,o.mobile,o.method,'الإجمالي '+amount+' جنيه شامل الشحن'].join('\n');
  if(!endpoint){window.open(link(msg),'_blank','noopener');$('note').textContent='اضغط إرسال في واتساب عشان الطلب يوصلنا.';return}
  const current=JSON.stringify(o);
- if(last!==current){key=crypto.randomUUID();last=current}
+ if(last!==current){key=crypto.randomUUID?.()||'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=> (crypto.getRandomValues(new Uint8Array(1))[0]%16).toString(16));last=current}
  const fields=Array.from(form.elements);fields.forEach(f=>f.disabled=true);
  $('note').textContent='جاري تسجيل طلبك…';
  try{
- const res=await fetch(endpoint,{method:'POST',body:JSON.stringify({...o,key,amount}),credentials:'omit',signal:AbortSignal.timeout(30000)});
+ const res=await fetch(endpoint,{method:'POST',body:JSON.stringify({...o,key,amount}),credentials:'omit',signal:AbortSignal.timeout?.(45000)});
  const data=await res.json();
  if(!res.ok||!data.ok||data.amount!==amount||!/^VT-[A-F0-9]{12}$/.test(data.id))throw Error();
- confirmed=data.id;form.hidden=true;$('done').hidden=false;
+ confirmed=data.id;form.hidden=true;
+ $('transfer').hidden=o.method===methods[0];
+ for(const b of document.querySelectorAll('[data-pay]'))b.style.display=b.dataset.pay===(o.method===methods[1]?'ip':'vf')?'block':'none';$('done').hidden=false;
  $('thanks').textContent='استلمنا طلبك رقم '+confirmed;
  $('summary').textContent=o.items.join(' + ')+' • '+amount+' جنيه شامل الشحن • '+o.method+(o.method===methods[0]?' • هنتواصل معاك للتأكيد':' • ابعت صورة التحويل على واتساب');
  $('follow').href=link('متابعة الطلب '+confirmed);up();
  $('done').scrollIntoView({block:'center'});
- }catch(err){fields.forEach(f=>f.disabled=false);$('note').textContent='مش قادرين نتأكد من تسجيل الطلب. جرّب تاني بنفس البيانات أو راجعنا على واتساب قبل التحويل.'}
+ }catch(err){fields.forEach(f=>f.disabled=false);$('note').textContent='مش قادرين نتأكد من تسجيل الطلب. جرّب تاني بنفس البيانات أو راجعنا على واتساب قبل التحويل.';const fallback=document.createElement('a');fallback.href=link('برجاء مراجعة التسجيل قبل تأكيد الطلب لتجنب التكرار\n'+msg);fallback.className='btn wa';fallback.textContent='راجع الطلب على واتساب';$('note').append(fallback)}
 };
 document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{if(!confirmed){form.elements.payment.value=methods[b.dataset.pay==='ip'?1:2];up()}const ip=b.dataset.pay=='ip';$('pl').textContent=ip?'حوّل على إنستا باي:':'حوّل على فودافون كاش:';$('pv').textContent=ip?INSTAPAY:VODAFONE;$('cp').textContent='انسخ';$('ipl').style.display=ip?'block':'none';$('pay').style.display='block'});
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('pv').textContent);$('cp').textContent='اتنسخ'}catch(e){$('cp').textContent='دوس مطوّل على الرقم وانسخه'}};
